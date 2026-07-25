@@ -1,0 +1,163 @@
+export interface SpotlightWord {
+  id: string;
+  word: string;
+  ipa: string;
+  konglish: string;
+  tip: string;
+  level: "basic" | "intermediate" | "advanced";
+}
+
+// 리딩으로는 익숙하지만 실제로는 콩글리시 발음으로 굳어있기 쉬운 의학 단어 모음.
+// "모르는 단어"가 아니라 "다시 들어야 할 발음"이라는 이 앱의 핵심 포지셔닝을 홈에서 바로 보여준다.
+// basic은 일반인도 아는 쉬운 단어, intermediate는 임상에서 흔히 쓰는 전문 용어,
+// advanced는 USMLE 수준의 희귀질환·증후군명 — 원서로는 읽었어도 소리내본 적 드문 단어 위주.
+export const SPOTLIGHT_WORDS: SpotlightWord[] = [
+  { id: "sp-1", word: "stomach", ipa: "/ˈstʌmək/", konglish: "스토마크 (X)", tip: "강세는 앞 음절, 뒤는 '먹'에 가깝게 — 스터먹", level: "basic" },
+  { id: "sp-2", word: "nausea", ipa: "/ˈnɔːziə/", konglish: "나우제아 (X)", tip: "'노-지어'에 가까운 두 음절 느낌", level: "basic" },
+  { id: "sp-3", word: "diagnosis", ipa: "/ˌdaɪəɡˈnoʊsɪs/", konglish: "다이아그노시스 (X)", tip: "강세는 'no'에 — 다이어그노우시스", level: "basic" },
+  { id: "sp-4", word: "allergy", ipa: "/ˈælərdʒi/", konglish: "알러지 (X)", tip: "g는 '지'로, 앨러지에 가깝게", level: "basic" },
+  { id: "sp-5", word: "symptom", ipa: "/ˈsɪmptəm/", konglish: "심프텀 (X)", tip: "p는 거의 묵음 — 심텀에 가깝게", level: "basic" },
+  { id: "sp-6", word: "surgery", ipa: "/ˈsɜːrdʒəri/", konglish: "서저리 (X)", tip: "첫 음절 r 소리를 살려서 — 써r저리", level: "basic" },
+  { id: "sp-7", word: "vaccine", ipa: "/vækˈsiːn/", konglish: "백씬 (X)", tip: "강세가 뒤 음절에 — 백씨인", level: "basic" },
+  { id: "sp-8", word: "muscle", ipa: "/ˈmʌsəl/", konglish: "머스클 (X)", tip: "c는 묵음 — 머슬에 가깝게", level: "basic" },
+  { id: "sp-9", word: "chronic", ipa: "/ˈkrɒnɪk/", konglish: "크로닉 (X)", tip: "ch는 k 소리 — 크라닉에 가깝게", level: "basic" },
+  { id: "sp-10", word: "asthma", ipa: "/ˈæzmə/", konglish: "아스트마 (X)", tip: "th는 묵음 — 애즈마에 가깝게", level: "basic" },
+
+  { id: "sp-11", word: "pneumonia", ipa: "/nʊˈmoʊnjə/", konglish: "프뉴모니아 (X)", tip: "p는 완전 묵음 — 누모냐에 가깝게", level: "intermediate" },
+  { id: "sp-12", word: "psychiatric", ipa: "/ˌsaɪkiˈætrɪk/", konglish: "프시키아트릭 (X)", tip: "p 묵음, sy는 '사이' — 사이키애트릭", level: "intermediate" },
+  { id: "sp-13", word: "anesthesia", ipa: "/ˌænɪsˈθiːʒə/", konglish: "아네스테시아 (X)", tip: "마지막 음절은 '지어' — 애너스씨-저", level: "intermediate" },
+  { id: "sp-14", word: "hemorrhage", ipa: "/ˈhɛmərɪdʒ/", konglish: "헤모리지 (X)", tip: "강세는 맨 앞, ge는 '지' — 헤머리지", level: "intermediate" },
+  { id: "sp-15", word: "ischemia", ipa: "/ɪˈskiːmiə/", konglish: "이스케미아 (X)", tip: "ch는 k 소리 — 이스키미아", level: "intermediate" },
+  { id: "sp-16", word: "cardiovascular", ipa: "/ˌkɑːrdioʊˈvæskjələr/", konglish: "카디오바스큘러 (X)", tip: "강세는 vas에 — 카r디오배스켤러r", level: "intermediate" },
+  { id: "sp-17", word: "gastrointestinal", ipa: "/ˌɡæstroʊɪnˈtɛstɪnl/", konglish: "가스트로인테스티널 (X)", tip: "강세는 tes에 — 개스트로인테스티늘", level: "intermediate" },
+  { id: "sp-18", word: "ophthalmology", ipa: "/ˌɒfθælˈmɒlədʒi/", konglish: "옵탈몰로지 (X)", tip: "ph=f, th 살려서 — 아프쌜멀러지", level: "intermediate" },
+  { id: "sp-19", word: "arrhythmia", ipa: "/əˈrɪðmiə/", konglish: "애리드미아 (X)", tip: "th는 부드럽게 흘려서 — 어리th미아", level: "intermediate" },
+  { id: "sp-20", word: "thrombosis", ipa: "/θrɒmˈboʊsɪs/", konglish: "트롬보시스 (X)", tip: "th 소리를 살려서 — th람보우시스", level: "intermediate" },
+  { id: "sp-21", word: "osteoporosis", ipa: "/ˌɒstioʊpəˈroʊsɪs/", konglish: "오스테오포로시스 (X)", tip: "강세는 ro에 — 아스티오퍼로우시스", level: "intermediate" },
+  { id: "sp-22", word: "prognosis", ipa: "/prɒɡˈnoʊsɪs/", konglish: "프로그노시스 (X)", tip: "강세는 no에 — 프라그노우시스", level: "intermediate" },
+  { id: "sp-23", word: "edema", ipa: "/ɪˈdiːmə/", konglish: "에데마 (X)", tip: "강세는 di에 — 이디-마", level: "intermediate" },
+  { id: "sp-24", word: "dyspnea", ipa: "/ˈdɪspniə/", konglish: "디스프니아 (X)", tip: "p 살려서 한 호흡에 — 디습니어", level: "intermediate" },
+  { id: "sp-25", word: "anaphylaxis", ipa: "/ˌænəfəˈlæksɪs/", konglish: "아나필락시스 (X)", tip: "강세는 lax에 — 애너펄랙시스", level: "intermediate" },
+  { id: "sp-26", word: "epidemiology", ipa: "/ˌɛpɪˌdiːmiˈɒlədʒi/", konglish: "에피데미올로지 (X)", tip: "강세는 ol에 — 에피디미알러지", level: "intermediate" },
+
+  {
+    id: "sp-27",
+    word: "coccidioidomycosis",
+    ipa: "/kɒkˌsɪdiˌɔɪdoʊmaɪˈkoʊsɪs/",
+    konglish: "콕시디오이도마이코시스 (X)",
+    tip: "강세는 맨 뒤 'ko'에 — 칵시디오이도우마이코우시스, 끊지 말고 이어서",
+    level: "advanced",
+  },
+  {
+    id: "sp-28",
+    word: "hemophagocytic lymphohistiocytosis",
+    ipa: "/ˌhiːmoʊˌfæɡəˈsɪtɪk ˌlɪmfoʊˌhɪstioʊsaɪˈtoʊsɪs/",
+    konglish: "헤모파고사이틱 림포히스티오사이토시스 (X)",
+    tip: "두 단어처럼 끊어서 — 히모패거사이틱 / 림포히스티오사이토우시스",
+    level: "advanced",
+  },
+  {
+    id: "sp-29",
+    word: "pseudopseudohypoparathyroidism",
+    ipa: "/ˌsuːdoʊˌsuːdoʊˌhaɪpoʊˌpærəˈθaɪrɔɪdɪzəm/",
+    konglish: "슈도슈도하이포파라타이로이디즘 (X)",
+    tip: "강세는 thy에 — 수도우수도우하이포패러th아이로이디즘",
+    level: "advanced",
+  },
+  {
+    id: "sp-30",
+    word: "pheochromocytoma",
+    ipa: "/ˌfiːoʊˌkroʊmoʊsaɪˈtoʊmə/",
+    konglish: "페오크로모사이토마 (X)",
+    tip: "ph=f, 강세는 to에 — 피오크로모사이토우마",
+    level: "advanced",
+  },
+  {
+    id: "sp-31",
+    word: "thrombotic thrombocytopenic purpura",
+    ipa: "/θrɒmˈbɒtɪk ˌθrɒmboʊsaɪtoʊˈpiːnɪk ˈpɜːrpjərə/",
+    konglish: "트롬보틱 트롬보사이토페닉 퍼퓨라 (X)",
+    tip: "th를 두 번 다 살려서 — th람바틱 th람보사이토피닉 퍼r퓨러",
+    level: "advanced",
+  },
+  {
+    id: "sp-32",
+    word: "granulomatosis with polyangiitis",
+    ipa: "/ˌɡrænjələmoʊˈtoʊsɪs wɪð ˌpɒliændʒiˈaɪtɪs/",
+    konglish: "그래뉴로마토시스 위드 폴리안지아이티스 (X)",
+    tip: "polyangiitis는 '폴리앤지아이티스' 4음절로 끊어서",
+    level: "advanced",
+  },
+  {
+    id: "sp-33",
+    word: "paroxysmal nocturnal hemoglobinuria",
+    ipa: "/ˌpærəkˈsɪzməl nɒkˈtɜːrnəl ˌhiːmoʊˌɡloʊbɪnˈjʊəriə/",
+    konglish: "파록시즈멀 녹터널 헤모글로비뉴리아 (X)",
+    tip: "강세는 paROXysmal, hemogloBINuria — 각 단어 뒤에서 두 번째 음절",
+    level: "advanced",
+  },
+  {
+    id: "sp-34",
+    word: "choledocholithiasis",
+    ipa: "/ˌkɒlɪˌdɒkoʊlɪˈθaɪəsɪs/",
+    konglish: "콜레도콜리티아시스 (X)",
+    tip: "강세는 thi에 — 칼리다코울리th아이어시스",
+    level: "advanced",
+  },
+  {
+    id: "sp-35",
+    word: "ankylosing spondylitis",
+    ipa: "/ˌæŋkɪˈloʊsɪŋ ˌspɒndɪˈlaɪtɪs/",
+    konglish: "앵킬로징 스폰딜리티스 (X)",
+    tip: "ankylosing 강세는 lo — 앵킬로우징 스판딜라이티스",
+    level: "advanced",
+  },
+  {
+    id: "sp-36",
+    word: "necrotizing fasciitis",
+    ipa: "/ˈnɛkrətaɪzɪŋ ˌfæʃiˈaɪtɪs/",
+    konglish: "네크로타이징 파시아이티스 (X)",
+    tip: "fasciitis는 '파샤이티스'가 아니라 '패쉬-아이티스' 4음절",
+    level: "advanced",
+  },
+  {
+    id: "sp-37",
+    word: "dermatomyositis",
+    ipa: "/ˌdɜːrmətoʊˌmaɪəˈsaɪtɪs/",
+    konglish: "더마토마이오시티스 (X)",
+    tip: "강세는 sai에 — 더r마토마이오사이티스",
+    level: "advanced",
+  },
+  {
+    id: "sp-38",
+    word: "xeroderma pigmentosum",
+    ipa: "/ˌzɪərəˈdɜːrmə ˌpɪɡmɛnˈtoʊsəm/",
+    konglish: "제로더마 피그멘토섬 (X)",
+    tip: "x는 z 소리 — 지어로더r마 피그멘토우섬",
+    level: "advanced",
+  },
+  {
+    id: "sp-39",
+    word: "amyotrophic lateral sclerosis",
+    ipa: "/ˌeɪmaɪəˈtroʊfɪk ˈlætərəl sklɪˈroʊsɪs/",
+    konglish: "아미오트로픽 래터럴 스클레로시스 (X)",
+    tip: "amyotrophic 강세는 tro — 에이마이어트로우픽",
+    level: "advanced",
+  },
+  {
+    id: "sp-40",
+    word: "Guillain-Barré syndrome",
+    ipa: "/ˈɡiːlæ̃ bɑːˈreɪ ˈsɪndroʊm/",
+    konglish: "길랑바레 신드롬 (X)",
+    tip: "프랑스식 인명 — '길랭'이 아니라 '기이얀 바레이'",
+    level: "advanced",
+  },
+  {
+    id: "sp-41",
+    word: "glomerulonephritis",
+    ipa: "/ɡloʊˌmɛrjʊloʊnɪˈfraɪtɪs/",
+    konglish: "글로메룰로네프리티스 (X)",
+    tip: "강세는 fri에 — 글로메를로우니프라이티스",
+    level: "advanced",
+  },
+];

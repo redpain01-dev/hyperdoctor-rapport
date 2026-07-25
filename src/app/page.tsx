@@ -1,65 +1,71 @@
-import Image from "next/image";
+import VoiceSelector from "@/components/VoiceSelector";
+import StreakBadge from "@/components/StreakBadge";
+import SpecialtyGrid from "@/components/SpecialtyGrid";
+import PronunciationSpotlight from "@/components/PronunciationSpotlight";
+import AdPlaceholder from "@/components/AdPlaceholder";
+import DailyTeaser from "@/components/DailyTeaser";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="mx-auto max-w-5xl px-5 py-12 flex flex-col gap-16">
+      <section className="flex flex-col gap-4">
+        <p className="font-mono text-xs uppercase tracking-wider text-accent">
+          Hyperdoctor Rapport
+        </p>
+        <h1 className="text-3xl sm:text-4xl font-black text-ink leading-tight text-balance">
+          당신의 리딩 실력은 이미 충분합니다.
+        </h1>
+        <p className="text-ink-muted max-w-[60ch]">
+          이제 그 표현이 입에서도 자연스럽게 나오도록, 매일 5분 마이크로 따라
+          말하며 연습하세요. 진료 표현부터 가벼운 스몰토크까지.
+        </p>
+        <StreakBadge />
+      </section>
+
+      <section>
+        <DailyTeaser />
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-lg font-bold text-ink">
+          연습할 목소리를 먼저 골라주세요
+        </h2>
+        <VoiceSelector />
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-lg font-bold text-ink">진료과를 선택하세요</h2>
+        <SpecialtyGrid />
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <div>
+          <h2 className="text-lg font-bold text-ink">발음 재발견</h2>
+          <p className="text-sm text-ink-muted mt-1">
+            모르는 단어가 아닙니다. 이미 아는 단어를, 다르게 들어보세요.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        <PronunciationSpotlight />
+      </section>
+
+      <section className="grid gap-4 sm:grid-cols-4">
+        {[
+          { n: "1", en: "LISTEN", ko: "듣기" },
+          { n: "2", en: "SHADOW", ko: "따라 말하기" },
+          { n: "3", en: "APPLY", ko: "상황 적용" },
+          { n: "4", en: "EXTEND", ko: "스토리 확장" },
+        ].map((step) => (
+          <div key={step.n} className="border-t border-line pt-3">
+            <p className="font-mono text-xs text-ink-faint">STAGE {step.n}</p>
+            <p className="font-mono text-[0.68rem] text-accent tracking-wider">
+              {step.en}
+            </p>
+            <p className="font-bold text-ink mt-0.5">{step.ko}</p>
+          </div>
+        ))}
+      </section>
+
+      <AdPlaceholder />
     </div>
   );
 }
