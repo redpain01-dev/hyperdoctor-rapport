@@ -44,7 +44,11 @@ export default async function ChunkStoryPage({
         </h2>
 
         {story.chunks.map((chunk, i) => (
-          <div key={chunk.id} className="flex flex-col gap-3 border-t border-line pt-6 first:border-t-0 first:pt-0">
+          <div
+            key={chunk.id}
+            id={`chunk-${chunk.id}`}
+            className="flex flex-col gap-3 border-t border-line pt-6 first:border-t-0 first:pt-0 scroll-mt-6"
+          >
             <div className="flex items-start justify-between gap-3">
               <div>
                 <span className="font-mono text-xs text-ink-faint">{String(i + 1).padStart(2, "0")}</span>

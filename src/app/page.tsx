@@ -6,6 +6,7 @@ import PronunciationSpotlight from "@/components/PronunciationSpotlight";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import DailyTeaser from "@/components/DailyTeaser";
 import ChunkStoryGrid from "@/components/ChunkStoryGrid";
+import DailyChunkTeaser from "@/components/DailyChunkTeaser";
 
 export default function Home() {
   return (
@@ -67,6 +68,10 @@ export default function Home() {
           </p>
         </div>
         <PronunciationSpotlight />
+      </section>
+
+      <section>
+        <DailyChunkTeaser />
       </section>
 
       <section className="grid gap-4 sm:grid-cols-4">
