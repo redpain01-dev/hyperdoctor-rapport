@@ -1,9 +1,11 @@
+import Link from "next/link";
 import VoiceSelector from "@/components/VoiceSelector";
 import StreakBadge from "@/components/StreakBadge";
 import SpecialtyGrid from "@/components/SpecialtyGrid";
 import PronunciationSpotlight from "@/components/PronunciationSpotlight";
 import AdPlaceholder from "@/components/AdPlaceholder";
 import DailyTeaser from "@/components/DailyTeaser";
+import ChunkStoryGrid from "@/components/ChunkStoryGrid";
 
 export default function Home() {
   return (
@@ -36,6 +38,25 @@ export default function Home() {
       <section className="flex flex-col gap-4">
         <h2 className="text-lg font-bold text-ink">진료과를 선택하세요</h2>
         <SpecialtyGrid />
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-bold text-ink">청크로 통째로 익히기</h2>
+            <p className="text-sm text-ink-muted mt-1 max-w-[60ch]">
+              단어는 다 아는데 조합하면 안 들리나요? Phrasal verb·idiom·collocation을
+              문장이 아니라 하나의 덩어리로 반복해서 들어보세요.
+            </p>
+          </div>
+          <Link
+            href="/chunks"
+            className="shrink-0 text-sm text-accent hover:text-accent-strong transition-colors whitespace-nowrap"
+          >
+            전체 보기 →
+          </Link>
+        </div>
+        <ChunkStoryGrid />
       </section>
 
       <section className="flex flex-col gap-4">

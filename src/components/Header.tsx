@@ -17,6 +17,12 @@ export default function Header() {
           >
             오늘의 표현
           </Link>
+          <Link
+            href="/chunks"
+            className="text-sm text-ink-muted hover:text-accent transition-colors"
+          >
+            청크 학습
+          </Link>
           <a
             href="https://briefing.hyperdoctor.app"
             className="text-sm text-ink-muted hover:text-accent transition-colors"
