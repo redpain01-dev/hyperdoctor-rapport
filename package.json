@@ -4,7 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/verify-audio.mjs",
     "build": "next build",
+    "audio:verify": "node scripts/verify-audio.mjs",
+    "test": "node --test tests/*.test.mjs",
     "start": "next start",
     "lint": "eslint"
   },

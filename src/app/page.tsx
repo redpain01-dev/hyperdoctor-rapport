@@ -31,7 +31,7 @@ export default function Home() {
 
       <section className="flex flex-col gap-4">
         <h2 className="text-lg font-bold text-ink">
-          연습할 목소리를 먼저 골라주세요
+          고품질 영어 음성으로 연습하세요
         </h2>
         <VoiceSelector />
       </section>

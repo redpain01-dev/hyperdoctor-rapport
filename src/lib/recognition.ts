@@ -1,5 +1,7 @@
 "use client";
 
+import { stopSpeaking } from "./voice";
+
 type SpeechRecognitionCtor = new () => SpeechRecognition;
 
 function getRecognitionCtor(): SpeechRecognitionCtor | null {
@@ -16,6 +18,7 @@ export function isRecognitionSupported(): boolean {
 }
 
 export function listenOnce(): Promise<string> {
+  stopSpeaking();
   return new Promise((resolve, reject) => {
     const Ctor = getRecognitionCtor();
     if (!Ctor) {
